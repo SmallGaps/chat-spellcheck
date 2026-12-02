@@ -8,8 +8,8 @@
 		"Chat Spellcheck contributors"
 	],
 	"contact": {
-		"sources": "https://github.com/BlueDreams666/chat-spellcheck",
-		"issues": "https://github.com/BlueDreams666/chat-spellcheck/issues"
+		"sources": "https://github.com/SmallGaps/chat-spellcheck",
+		"issues": "https://github.com/SmallGaps/chat-spellcheck/issues"
 	},
 	"license": "MIT",
 	"environment": "client",

@@ -14,7 +14,7 @@ Client-side Fabric mod · works on any server · fully offline
 
 [18-second demo on YouTube](https://youtu.be/L_5H6EEQymU)
 
-[Download](https://github.com/BlueDreams666/chat-spellcheck/releases/latest) · [Report a bug](https://github.com/BlueDreams666/chat-spellcheck/issues) · [Buy me a coffee](https://buymeacoffee.com/bluedreams)
+[Download](https://github.com/SmallGaps/chat-spellcheck/releases/latest) · [Report a bug](https://github.com/SmallGaps/chat-spellcheck/issues) · [Buy me a coffee](https://buymeacoffee.com/bluedreams)
 
 </div>
 
