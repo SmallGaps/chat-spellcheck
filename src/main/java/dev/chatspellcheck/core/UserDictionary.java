@@ -25,7 +25,7 @@ public final class UserDictionary {
 
 	/**
 	 * The key a word is stored and matched under: the same form the checker looks words up in
-	 * (NFC, no invisible direction marks, Hebrew ״ ׳ as " '), with ’ as ' and in lower case. So a
+	 * (NFC, no invisible direction marks, Hebrew ״ ׳ as " '), with curly apostrophes made straight and in lower case. So a
 	 * word added as "צה״ל" also matches "צה\"ל".
 	 */
 	public static String normalize(String word) {

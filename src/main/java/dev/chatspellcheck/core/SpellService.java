@@ -416,7 +416,7 @@ public final class SpellService implements AutoCloseable {
 	/**
 	 * The form looked up in the dictionaries: NFC, without invisible direction marks or joiners
 	 * (some keyboards insert them in right-to-left text), and with Hebrew geresh/gershayim
-	 * (׳ ״) mapped to the ASCII ' and " that Hspell uses ("צה״ל" → "צה\"ל").
+	 * (׳ ״) mapped to the ASCII ' and " that Hspell uses ("צה״ל" -> "צה\"ל").
 	 */
 	static String lookupForm(String word) {
 		String nfc = Normalizer.normalize(word, Normalizer.Form.NFC);
@@ -436,7 +436,7 @@ public final class SpellService implements AutoCloseable {
 	}
 
 	private static boolean isCorrect(HunspellChecker checker, String word) {
-		// Dictionaries differ on ' versus ’ (French uses the typographic one); accept either.
+		// Dictionaries differ on straight versus curly apostrophes (French uses the curly one); accept either.
 		for (String w : apostropheForms(word)) {
 			if (checker.isCorrect(w)) {
 				return true;

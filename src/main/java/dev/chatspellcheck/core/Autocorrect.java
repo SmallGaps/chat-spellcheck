@@ -21,7 +21,7 @@ public final class Autocorrect {
 	static final int LONG_WORD = 5;
 	/** The runner-up must be this much further away... */
 	static final double DISTANCE_MARGIN = 0.3;
-	/** ...or (English) the best must be this many frequency points more common (10 = 10× as common). */
+	/** ...or (English) the best must be this many frequency points more common (10 = 10x as common). */
 	static final int FREQUENCY_MARGIN = 10;
 	static final int MIN_LENGTH = 3;
 
@@ -44,7 +44,7 @@ public final class Autocorrect {
 
 	/**
 	 * Measured on generated typos of common words (MultilingualAutocorrectTest), the general rule
-	 * is right only 61–93% of the time outside English, so other languages get only the narrow fix
+	 * is right only 61-93% of the time outside English, so other languages get only the narrow fix
 	 * that measured 95%+. Swiss German (90%), Danish (75%) and Arabic (40%) missed even that.
 	 * Hebrew uses a separate single-edit ambiguity check (HebrewAutocorrectTest).
 	 */
@@ -109,7 +109,7 @@ public final class Autocorrect {
 
 	/**
 	 * Fixes a regular letter at the end of a Hebrew word where spelling requires its final form
-	 * ("שלומ" → "שלום", "ילדימ" → "ילדים"), when the result is a word. General Hebrew autocorrect was measured at 69–78% right (see AutocorrectTest), which is
+	 * ("שלומ" -> "שלום", "ילדימ" -> "ילדים"), when the result is a word. General Hebrew autocorrect was measured at 69-78% right (see AutocorrectTest), which is
 	 * too often wrong to apply without asking. כ is left out: it sits next to ב on the Hebrew
 	 * keyboard, so a final כ is as often a mistyped ב ("חשוכ" for "חשוב") as a missing ך.
 	 */
@@ -127,7 +127,7 @@ public final class Autocorrect {
 
 	/**
 	 * Final-letter fixes, then a unique dictionary word one edit away from a Hebrew typo.
-	 * General fixes require 5–32 plain Hebrew letters. Enumerate the full one-edit
+	 * General fixes require 5-32 plain Hebrew letters. Enumerate the full one-edit
 	 * neighbourhood so a truncated suggestion list cannot hide an equally plausible word.
 	 */
 	static Optional<String> hebrewTypo(String word, java.util.function.Predicate<String> isWord) {
@@ -214,8 +214,8 @@ public final class Autocorrect {
 
 	/**
 	 * The fix when the typed word differs from exactly one suggestion only by accents or by a
-	 * letter variant that is easy to type without: "cafe" → "café", "uber" → "über", "Strasse" →
-	 * "Straße", "gron" → "grøn", Arabic "اسرة" → "أسرة" (hamza) or "مدرسه" → "مدرسة" (ta marbuta).
+	 * letter variant that is easy to type without: "cafe" -> "café", "uber" -> "über", "Strasse" ->
+	 * "Straße", "gron" -> "grøn", Arabic "اسرة" -> "أسرة" (hamza) or "مدرسه" -> "مدرسة" (ta marbuta).
 	 * The typed word must be the plain form (no accents or variants): fixes only ever add what was
 	 * left out. If two suggestions both fit (e.g. "e" could be "é" or "è"), nothing is done.
 	 */
@@ -225,7 +225,7 @@ public final class Autocorrect {
 		}
 		String key = equivalenceKey(word);
 		if (!key.equals(word.toLowerCase(Locale.ROOT))) {
-			return Optional.empty(); // only add what was left out ("cafe" → "café"), never take accents away
+			return Optional.empty(); // only add what was left out ("cafe" -> "café"), never take accents away
 		}
 		String found = null;
 		for (String s : ranked) {

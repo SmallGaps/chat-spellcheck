@@ -145,7 +145,7 @@ class AutocorrectTest {
 
 	/**
 	 * General Hebrew autocorrect is measured but not used: without word frequencies it can't tell
-	 * near-identical words apart (חשוב/חשוך), and it was right only 69–78% of the time.
+	 * near-identical words apart (חשוב/חשוך), and it was right only 69-78% of the time.
 	 */
 	@Test
 	void generalHebrewAutocorrectIsTooUnreliableToEnable() {

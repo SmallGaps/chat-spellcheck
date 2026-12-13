@@ -35,7 +35,7 @@ public final class HunspellChecker {
 	private final Language language;
 	private final Dictionary dictionary;
 	private final Hunspell hunspell;
-	/** Word → correct, for this dictionary only; dictionaries never change, so neither do entries. */
+	/** Word -> correct, for this dictionary only; dictionaries never change, so neither do entries. */
 	private final Map<String, Boolean> cache = new ConcurrentHashMap<>();
 	/**
 	 * Built on first use and dropped by {@link #releaseSuggestionCache}: its entry cache roughly

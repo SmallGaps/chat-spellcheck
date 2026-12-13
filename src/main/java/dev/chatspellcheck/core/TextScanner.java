@@ -113,7 +113,7 @@ public final class TextScanner {
 			return;
 		}
 		// Within a chunk, split on anything that is not a letter, digit or apostrophe; hyphenated
-		// words are therefore checked part by part ("well-known" → "well", "known").
+		// words are therefore checked part by part ("well-known" -> "well", "known").
 		int i = start;
 		while (i < end) {
 			int cp = text.codePointAt(i);

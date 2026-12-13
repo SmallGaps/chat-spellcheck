@@ -28,7 +28,7 @@ final class ChatSpeak {
 
 	/**
 	 * The word with each run of three or more of the same letter cut to one and to two letters
-	 * ("sooo" → "so", "soo"; "coool" → "col", "cool"), or an empty list if nothing is stretched.
+	 * ("sooo" -> "so", "soo"; "coool" -> "col", "cool"), or an empty list if nothing is stretched.
 	 */
 	static List<String> unstretched(String word) {
 		List<int[]> runs = new ArrayList<>();
