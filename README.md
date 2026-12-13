@@ -50,12 +50,13 @@ Client-side Fabric mod · works on any server · fully offline
 
 ## Install
 
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.19.5 or newer.
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) (0.20.0 or newer for Minecraft 26.4, 0.19.5 or newer for 26.2 and 26.3).
 2. Download the JAR that matches your Minecraft version, then put it and [Fabric API](https://modrinth.com/mod/fabric-api) in your `.minecraft/mods` folder.
 3. Start the game and open chat.
 
 | Minecraft | Mod JAR | Fabric API |
 |---|---|---|
+| 26.4 | `chat-spellcheck-2.0.2+26.4.jar` | 0.169.4+26.4 |
 | 26.3 | `chat-spellcheck-2.0.1+26.3.jar` | 0.162.0+26.3 |
 | 26.2 | `chat-spellcheck-2.0.1+26.2.jar` | 0.161.0+26.2 |
 
@@ -135,13 +136,13 @@ You'll need JDK 25.
 ./gradlew build
 ```
 
-The JAR ends up in `build/libs/`. The default build targets Minecraft 26.3. To build for 26.2:
+The JAR ends up in `build/libs/`. The build targets Minecraft 26.4. Minecraft 26.4 changed how screens and buttons draw, so the 26.2 and 26.3 builds come from the `v2.0.1` tag:
 
 ```bash
-./gradlew build -Pminecraft_version=26.2 -Pfabric_api_version=0.161.0+26.2
+git checkout v2.0.1
+./gradlew build                                                                   # 26.3
+./gradlew build -Pminecraft_version=26.2 -Pfabric_api_version=0.161.0+26.2       # 26.2
 ```
-
-There's a separate JAR per version because 26.2 uses GLFW for input and 26.3 uses SDL3, which number keys differently.
 
 ### Tests
 

@@ -12,14 +12,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractWidget.class)
 public abstract class InputTimingMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void chatspellcheckTest$start(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void chatspellcheckTest$start(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if ((Object) this == InputTiming.target) {
 			InputTiming.TIMING.start();
 		}
 	}
 
 	@Inject(method = "extractRenderState", at = @At("RETURN"))
-	private void chatspellcheckTest$end(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void chatspellcheckTest$end(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if ((Object) this == InputTiming.target) {
 			InputTiming.TIMING.end();
 		}

@@ -22,7 +22,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -272,7 +272,7 @@ public final class SpellcheckSettingsScreen extends Screen {
 		for (Scrolled s : scrolled) {
 			AbstractWidget w = s.widget();
 			w.setY(origin + s.y());
-			w.visible = w.getBottom() > viewport.top && w.getY() < viewport.bottom;
+			w.setVisible(w.getBottom() > viewport.top && w.getY() < viewport.bottom);
 		}
 	}
 
@@ -317,7 +317,7 @@ public final class SpellcheckSettingsScreen extends Screen {
 
 	/** For tests: the part of {@code widget} that can be seen, or null if none. */
 	public net.minecraft.client.gui.navigation.ScreenRectangle shownRect(AbstractWidget widget) {
-		if (!widget.visible) {
+		if (!widget.isVisible()) {
 			return null;
 		}
 		for (Scrolled s : scrolled) {
@@ -404,8 +404,8 @@ public final class SpellcheckSettingsScreen extends Screen {
 	// ---------------------------------------------------------------- drawing
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		// A gentle shade over the blurred game, then the section cards (clipped to the scrolling area).
 		graphics.fillGradient(0, 0, width, height, 0x30000000, 0x50000000);
 		graphics.enableScissor(0, viewport.top, width, viewport.bottom);
@@ -432,13 +432,13 @@ public final class SpellcheckSettingsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		if (service.lexiconVersion() != tooltipsVersion) {
 			// A dictionary finished loading (or failed) while the screen is open.
 			tooltipsVersion = service.lexiconVersion();
 			languageChips.forEach((language, chip) -> chip.setTooltip(languageTooltip(language)));
 		}
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 		graphics.nextStratum();
 		drawHeader(graphics);
 		drawScrollbar(graphics);
@@ -450,7 +450,7 @@ public final class SpellcheckSettingsScreen extends Screen {
 		int titleWidth = font.width(bigTitle);
 		int groupWidth = 16 + 5 + titleWidth;
 		int x = (width - groupWidth) / 2;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, ICON, x, 5, 0f, 0f, 16, 16, 128, 128, 128, 128);
+		graphics.blit(GuiPipeline.TEXTURED, ICON, x, 5, 0f, 0f, 16, 16, 128, 128, 128, 128);
 		graphics.text(font, bigTitle, x + 21, 9, TEXT_TITLE, true);
 		graphics.text(font, "♥", x + 21 + titleWidth + 4, 9, Paint.PINK, true);
 		int rule = groupWidth / 2 + 6;

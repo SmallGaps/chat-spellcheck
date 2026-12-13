@@ -16,7 +16,7 @@ repositories {
 
 // Mod Menu is optional for players; it only adds a settings button to the mod list.
 // Pick the build that matches the Minecraft version (override with -Pmodmenu_version=...).
-def modmenuVersion = project.findProperty('modmenu_version') ?: ['26.3': '21.0.0', '26.2': '20.0.3'][project.minecraft_version]
+def modmenuVersion = project.findProperty('modmenu_version') ?: ['26.4': '22.0.0-rc.1', '26.3': '21.0.0', '26.2': '20.0.3'][project.minecraft_version]
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

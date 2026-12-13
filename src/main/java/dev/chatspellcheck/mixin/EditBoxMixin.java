@@ -46,8 +46,8 @@ public abstract class EditBoxMixin implements ChatInputHooks {
 	}
 
 	@Inject(method = "extractWidgetRenderState", at = @At("HEAD"), cancellable = true)
-	private void chatspellcheck$render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-		if (chatspellcheck$display != null && chatspellcheck$display.render(graphics, mouseX, mouseY)) {
+	private void chatspellcheck$render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+		if (chatspellcheck$display != null && chatspellcheck$display.render(graphics, graphics.mouseX(), graphics.mouseY())) {
 			ci.cancel();
 		}
 	}

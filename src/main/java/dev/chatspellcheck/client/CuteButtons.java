@@ -55,12 +55,12 @@ final class CuteButtons {
 		}
 
 		@Override
-		protected final void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+		protected final void extractContents(GuiGraphicsExtractor g) {
 			boolean clip = viewport != Viewport.ALL;
 			if (clip) {
 				g.enableScissor(getX() - 1, viewport.top, getRight() + 1, viewport.bottom);
 			}
-			boolean hot = active && (isHovered() && viewport.contains(mouseY) || isFocused());
+			boolean hot = active && (isHovered() && viewport.contains(g.mouseY()) || isFocused());
 			draw(g, Minecraft.getInstance().font, hot);
 			if (clip) {
 				g.disableScissor();

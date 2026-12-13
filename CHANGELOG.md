@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2
+
+- Works with Minecraft 26.4. Nothing else changed.
+
+This build is for Minecraft 26.4 with Fabric Loader 0.20 and Fabric API 0.169. Players on 26.2 or 26.3 can keep using 2.0.1.
+
 ## 2.0.1
 
 - Minecraft words are now suggested for typos, and autocorrect can fix them: "minectaft" → "minecraft", "netherrite" → "netherite". Before, only dictionary words were offered.
