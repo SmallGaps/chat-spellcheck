@@ -62,6 +62,7 @@ public final class SpellService implements AutoCloseable {
 	 * ("item", "plate", "wither") that would otherwise outrank "time", "please", "whether".
 	 */
 	private final Set<String> rankingTerms = ConcurrentHashMap.newKeySet();
+	private volatile LastSuggestions lastSuggestions;
 	private final Map<String, CompletableFuture<List<String>>> suggestionCache = new LinkedHashMap<>(64, 0.75f, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<String, CompletableFuture<List<String>>> eldest) {
@@ -475,18 +476,28 @@ public final class SpellService implements AutoCloseable {
 			return CompletableFuture.completedFuture(List.of()); // still starting; not cached
 		}
 		List<Language> languages = settings.languages;
-		String key = languages + "\u0000" + word;
-		synchronized (suggestionCache) {
-			CompletableFuture<List<String>> cached = suggestionCache.get(key);
-			if (cached != null) {
-				return cached;
-			}
-			// The lookup uses the same language list as the cache key, so a result can never be
-			// filed under a different language selection than the one it was computed for.
-			CompletableFuture<List<String>> future = CompletableFuture.supplyAsync(() -> suggestOnWorker(languages, word), suggestWorker);
-			suggestionCache.put(key, future);
-			return future;
+		// The open popover asks every frame; answer a repeat of the last question without
+		// building a cache key or taking the lock.
+		LastSuggestions last = lastSuggestions;
+		if (last != null && last.languages() == languages && last.word().equals(word)) {
+			return last.future();
 		}
+		String key = languages + "\u0000" + word;
+		CompletableFuture<List<String>> future;
+		synchronized (suggestionCache) {
+			future = suggestionCache.get(key);
+			if (future == null) {
+				// The lookup uses the same language list as the cache key, so a result can never be
+				// filed under a different language selection than the one it was computed for.
+				future = CompletableFuture.supplyAsync(() -> suggestOnWorker(languages, word), suggestWorker);
+				suggestionCache.put(key, future);
+			}
+			lastSuggestions = new LastSuggestions(languages, word, future);
+		}
+		return future;
+	}
+
+	private record LastSuggestions(List<Language> languages, String word, CompletableFuture<List<String>> future) {
 	}
 
 	private List<String> suggestOnWorker(List<Language> languages, String word) {
@@ -746,6 +757,7 @@ public final class SpellService implements AutoCloseable {
 		if (dictionariesChanged) {
 			synchronized (suggestionCache) {
 				suggestionCache.clear();
+				lastSuggestions = null;
 			}
 		}
 		lexiconVersion.incrementAndGet();

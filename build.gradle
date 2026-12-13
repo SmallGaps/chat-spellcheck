@@ -50,7 +50,8 @@ version = "${project.version}+${project.minecraft_version}"
 
 processResources {
 	def version = project.version
-	def mc = project.minecraft_version
+	// Testing against a preview build (e.g. -Pminecraft_dependency=26.4) keeps the release range.
+	def mc = project.findProperty('minecraft_dependency') ?: project.minecraft_version
 	inputs.property "version", version
 	inputs.property "minecraft_version", mc
 
