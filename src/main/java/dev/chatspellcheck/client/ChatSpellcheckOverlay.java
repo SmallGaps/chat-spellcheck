@@ -948,6 +948,7 @@ public final class ChatSpellcheckOverlay {
 				return true;
 			}
 			if (event.isConfirmation()) {
+				swallowRepeatsOf = event.input();
 				if (suggestionsLoading() && !keyboardMoved) {
 					return true; // a quick Ctrl+. Enter must not "Ignore" the word before suggestions arrive
 				}
@@ -955,7 +956,6 @@ public final class ChatSpellcheckOverlay {
 				if (row >= 0) {
 					activate(rows.get(row));
 				}
-				swallowRepeatsOf = event.input();
 				return true;
 			}
 			// Anything else (typing, arrows, clipboard) goes to the text box as usual.
