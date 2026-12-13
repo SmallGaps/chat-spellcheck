@@ -3,6 +3,8 @@ package dev.chatspellcheck.client;
 import dev.chatspellcheck.core.Settings;
 import dev.chatspellcheck.ui.Rect;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.resources.Identifier;
 
 /** Drawing helpers shared by the popover, notices and the settings screen. */
 final class Paint {
@@ -17,6 +19,10 @@ final class Paint {
 	static final int PINK_DEEP = 0xFF7E5163;
 	/** The star on the icon. */
 	static final int GOLD = 0xFFFFC94A;
+
+	/** A 2-pixel zig-zag (squiggle.png) and every-other-pixel dots (dotted.png). */
+	private static final Identifier SQUIGGLE = Identifier.fromNamespaceAndPath("chatspellcheck", "underline/squiggle");
+	private static final Identifier DOTTED = Identifier.fromNamespaceAndPath("chatspellcheck", "underline/dotted");
 
 	private Paint() {
 	}
@@ -82,20 +88,14 @@ final class Paint {
 	 */
 	static void underline(GuiGraphicsExtractor g, int x0, int x1, int y, Settings.UnderlineStyle style, int color, float progress) {
 		int end = progress >= 1f ? x1 : x0 + Math.round((x1 - x0) * Math.max(0f, progress));
+		if (end <= x0) {
+			return;
+		}
+		// The patterns are tiled 64-pixel sprites: one draw per word instead of one per dot.
 		switch (style) {
-			case SQUIGGLE -> {
-				// A 2-pixel zig-zag under the glyphs.
-				for (int x = x0; x < end; x += 2) {
-					int dy = ((x - x0) / 2) % 2 == 0 ? 0 : -1;
-					g.fill(x, y + dy, Math.min(x + 2, end), y + dy + 1, color);
-				}
-			}
+			case SQUIGGLE -> g.blitSprite(GuiPipeline.TEXTURED, SQUIGGLE, x0, y - 1, end - x0, 2, color);
 			case STRAIGHT -> g.fill(x0, y, end, y + 1, color);
-			case DOTTED -> {
-				for (int x = x0; x < end; x += 2) {
-					g.fill(x, y, x + 1, y + 1, color);
-				}
-			}
+			case DOTTED -> g.blitSprite(GuiPipeline.TEXTURED, DOTTED, x0, y, end - x0, 1, color);
 		}
 	}
 }

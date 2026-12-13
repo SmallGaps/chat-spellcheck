@@ -270,6 +270,15 @@ public class ChatSpellcheckClientGameTest implements FabricClientGameTest {
 		check(ctx.computeOnClient(mc -> mc.gui.screen() instanceof ChatScreen), "Enter in the popover must not send the message");
 		check(value(ctx).startsWith("i receive the diamonds"), "after Enter: " + value(ctx));
 		check(cursor(ctx) == "i receive te".length(), "keyboard fix moved the caret to " + cursor(ctx));
+		// Enter held down a little too long: its auto-repeats must not send the message.
+		ctx.runOnClient(mc -> {
+			for (int i = 0; i < 3; i++) {
+				mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_RETURN, InputConstants.KEY_RETURN, 0, true));
+			}
+		});
+		ctx.waitTick();
+		check(ctx.computeOnClient(mc -> mc.gui.screen() instanceof ChatScreen), "a held Enter sent the message after picking a fix");
+		check(value(ctx).startsWith("i receive the diamonds"), "after held Enter: " + value(ctx));
 
 		// Escape closes the popover first, and only the next Escape closes chat.
 		ctx.runOnClient(mc -> input(mc).setValue("teh"));

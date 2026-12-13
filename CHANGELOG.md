@@ -2,7 +2,9 @@
 
 ## 2.0.2
 
-- Works with Minecraft 26.4. Nothing else changed.
+- Works with Minecraft 26.4.
+- Holding Enter a moment too long after picking a suggestion no longer sends the message.
+- Underlines are lighter to draw: one shape per word instead of one per dot.
 
 This build is for Minecraft 26.4 with Fabric Loader 0.20 and Fabric API 0.169. Players on 26.2 or 26.3 can keep using 2.0.1.
 
