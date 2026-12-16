@@ -9,7 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 /**
  * Words taken from Minecraft's own identifiers (items, blocks, entities, effects, potions,
- * villager professions), split on underscores: "netherite_ingot" → "netherite", "ingot".
+ * villager professions), split on underscores: "netherite_ingot" -> "netherite", "ingot".
  * Includes content added by other mods, so modded item names aren't flagged either.
  */
 public final class RegistryTerms {

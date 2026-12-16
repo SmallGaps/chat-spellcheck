@@ -10,9 +10,9 @@ import java.util.Arrays;
 import java.util.Locale;
 
 /**
- * Corpus frequency scores (10 × log10 of a Google Books Ngram count) used only to rank
- * suggestions that Hunspell has already produced. Higher is more common: "the" ≈ 104,
- * the rarest listed words ≈ 36.
+ * Corpus frequency scores (10 x log10 of a Google Books Ngram count) used only to rank
+ * suggestions that Hunspell has already produced. Higher is more common: "the" ~ 104,
+ * the rarest listed words ~ 36.
  *
  * <p>Stored compactly (about 2 MB of arrays instead of 7.7 MB for a HashMap of 80k boxed entries):
  * all words in one char array, a score byte per word, and an open-addressing table of word indices.

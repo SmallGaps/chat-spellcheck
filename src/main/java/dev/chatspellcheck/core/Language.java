@@ -84,7 +84,7 @@ public enum Language {
 	}
 
 	/**
-	 * Accepts "de_CH", "de-ch", "DE_CH"; a bare language ("de" → de_DE, "en" → en_US); or a
+	 * Accepts "de_CH", "de-ch", "DE_CH"; a bare language ("de" -> de_DE, "en" -> en_US); or a
 	 * region that is unambiguous among the bundled dictionaries ("gb", "ch", "no").
 	 */
 	public static Optional<Language> parse(String raw) {

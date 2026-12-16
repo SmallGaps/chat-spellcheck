@@ -113,9 +113,9 @@ final class RtlInputDisplay implements ChatInputHooks.Display {
 			graphics.text(font, suggestion, textX + line.width(), textY, 0xFF808080, shadow);
 		}
 
-		int highlight = Mth.clamp(box.chatspellcheck$highlightPos() - displayPos, 0, visibleLength);
-		int selFrom = Math.min(Mth.clamp(relCursor, 0, visibleLength), highlight);
-		int selTo = Math.max(Mth.clamp(relCursor, 0, visibleLength), highlight);
+		int highlight = Math.clamp(box.chatspellcheck$highlightPos() - displayPos, 0, visibleLength);
+		int selFrom = Math.min(Math.clamp(relCursor, 0, visibleLength), highlight);
+		int selTo = Math.max(Math.clamp(relCursor, 0, visibleLength), highlight);
 		if (selFrom < selTo) {
 			int right = input.getX() + input.getWidth();
 			for (int[] r : line.ranges(selFrom, selTo)) {

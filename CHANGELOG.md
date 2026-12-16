@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.2
+
+- Works with Minecraft 26.4.
+- Holding Enter a moment too long after picking a suggestion no longer sends the message.
+- Underlines are lighter to draw: one shape per word instead of one per dot.
+- New icon.
+
+This build is for Minecraft 26.4 with Fabric Loader 0.20 and Fabric API 0.169. Players on 26.2 or 26.3 can keep using 2.0.1.
+
 ## 2.0.1
 
 - Minecraft words are now suggested for typos, and autocorrect can fix them: "minectaft" → "minecraft", "netherrite" → "netherite". Before, only dictionary words were offered.

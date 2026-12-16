@@ -33,7 +33,7 @@ public final class PopoverLayout {
 		return new Rect(x, y, width, height);
 	}
 
-	/** {@code text} cut to at most {@code maxWidth} (by {@code width}), ending in "…" if shortened. */
+	/** {@code text} cut to at most {@code maxWidth} (by {@code width}), ending in an ellipsis if shortened. */
 	public static String ellipsize(String text, int maxWidth, ToIntFunction<String> width) {
 		if (width.applyAsInt(text) <= maxWidth) {
 			return text;

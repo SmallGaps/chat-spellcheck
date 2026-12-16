@@ -35,7 +35,7 @@ public class ChatSpellcheckClientGameTest implements FabricClientGameTest {
 	// are wall-clock based; allow plenty of ticks.
 	private static final int TIMEOUT = 20_000;
 	// Ctrl modifier bit: SDL_KMOD_LCTRL (26.3+) or GLFW_MOD_CONTROL (26.2), whichever this build uses.
-	private static final int CTRL_MODIFIER = new KeyEvent(0, 0, 0x0040).hasControlDown() ? 0x0040 : 0x0002;
+	private static final int CTRL_MODIFIER = new KeyEvent(0, 0, 0x0040, false).hasControlDown() ? 0x0040 : 0x0002;
 
 	@Override
 	public void runTest(ClientGameTestContext ctx) {
@@ -270,6 +270,15 @@ public class ChatSpellcheckClientGameTest implements FabricClientGameTest {
 		check(ctx.computeOnClient(mc -> mc.gui.screen() instanceof ChatScreen), "Enter in the popover must not send the message");
 		check(value(ctx).startsWith("i receive the diamonds"), "after Enter: " + value(ctx));
 		check(cursor(ctx) == "i receive te".length(), "keyboard fix moved the caret to " + cursor(ctx));
+		// Enter held down a little too long: its auto-repeats must not send the message.
+		ctx.runOnClient(mc -> {
+			for (int i = 0; i < 3; i++) {
+				mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_RETURN, InputConstants.KEY_RETURN, 0, true));
+			}
+		});
+		ctx.waitTick();
+		check(ctx.computeOnClient(mc -> mc.gui.screen() instanceof ChatScreen), "a held Enter sent the message after picking a fix");
+		check(value(ctx).startsWith("i receive the diamonds"), "after held Enter: " + value(ctx));
 
 		// Escape closes the popover first, and only the next Escape closes chat.
 		ctx.runOnClient(mc -> input(mc).setValue("teh"));
@@ -631,7 +640,7 @@ public class ChatSpellcheckClientGameTest implements FabricClientGameTest {
 		pressShortcut(ctx); // one frame: the popover shows "Looking up…"
 		boolean wasLoading = ctx.computeOnClient(mc -> {
 			boolean loading = overlay(mc).popoverRect() != null && loadedRows(mc) == null;
-			mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_RETURN, InputConstants.KEY_RETURN, 0));
+			mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_RETURN, InputConstants.KEY_RETURN, 0, false));
 			return loading;
 		});
 		System.out.println("[chatspellcheck] quick Enter arrived while suggestions were loading: " + wasLoading);
@@ -923,7 +932,7 @@ public class ChatSpellcheckClientGameTest implements FabricClientGameTest {
 	 * SDL input, so the event is built here with the Ctrl modifier set.
 	 */
 	private static void pressShortcut(ClientGameTestContext ctx) {
-		ctx.runOnClient(mc -> mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_PERIOD, InputConstants.KEY_PERIOD, CTRL_MODIFIER)));
+		ctx.runOnClient(mc -> mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_PERIOD, InputConstants.KEY_PERIOD, CTRL_MODIFIER, false)));
 		ctx.waitTick();
 	}
 

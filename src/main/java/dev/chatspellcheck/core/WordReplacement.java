@@ -28,7 +28,7 @@ public final class WordReplacement {
 	/**
 	 * Replaces exactly {@code target}'s range with {@code replacement}. Returns empty if the text
 	 * no longer contains that word at that range (stale) or the result would exceed
-	 * {@code maxLength} — we never truncate the player's message.
+	 * {@code maxLength} - we never truncate the player's message.
 	 */
 	public static Optional<Edit> apply(String text, Misspelling target, String replacement, int maxLength) {
 		if (!target.matches(text)) {

@@ -47,12 +47,12 @@ public abstract class ChatScreenMixin implements ChatSpellcheckHost {
 	}
 
 	@Inject(method = "extractRenderState", at = @At("TAIL"))
-	private void chatspellcheck$render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void chatspellcheck$render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (chatspellcheck$overlay != null) {
 			// isDragging: a selection drag that started in this screen (MouseHandler's pressed flags
 			// are only updated while no screen is open, so they can be stale here).
 			boolean dragging = ((ChatScreen) (Object) this).isDragging();
-			chatspellcheck$overlay.extract(graphics, mouseX, mouseY, commandSuggestions.isVisible(), dragging);
+			chatspellcheck$overlay.extract(graphics, graphics.mouseX(), graphics.mouseY(), commandSuggestions.isVisible(), dragging);
 		}
 	}
 

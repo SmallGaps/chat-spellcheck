@@ -1,11 +1,11 @@
 package dev.chatspellcheck.core;
 
 /**
- * Weighted Damerau–Levenshtein (optimal string alignment) distance tuned for typing errors:
+ * Weighted Damerau-Levenshtein (optimal string alignment) distance tuned for typing errors:
  * neighbouring keys, vowel swaps, doubled letters, transpositions and missing apostrophes
  * are cheaper than arbitrary edits. Also aware of a few non-English equivalences: ß = ss,
- * accented letters are close to their base letter (é ≈ e, ü ≈ u), and Hebrew final letter
- * forms match their regular forms (ם ≈ מ). Inputs are expected in lower case.
+ * accented letters are close to their base letter (é ~ e, ü ~ u), and Hebrew final letter
+ * forms match their regular forms (ם ~ מ). Inputs are expected in lower case.
  */
 final class TypoDistance {
 	private static final double FULL = 1.0;
@@ -39,7 +39,7 @@ final class TypoDistance {
 			rows = new double[3][Math.max(m + 1, rows[0].length * 2)];
 			ROWS.set(rows);
 		}
-		// Same recurrence and evaluation order as a full (n+1)×(m+1) table, so results are identical.
+		// Same recurrence and evaluation order as a full (n+1)x(m+1) table, so results are identical.
 		double[] prev2 = rows[0];
 		double[] prev = rows[1];
 		double[] cur = rows[2];

@@ -11,7 +11,7 @@ import java.util.function.Predicate;
 
 /**
  * Re-ranks Hunspell's candidates. Hunspell finds good candidates but orders them without any
- * notion of how common a word is ("wich" → rich, wick, which…). We combine three signals:
+ * notion of how common a word is ("wich" -> rich, wick, which...). We combine three signals:
  * a typo-aware edit distance, corpus frequency, and Hunspell's own order as a tie-breaker.
  *
  * <p>This is still dictionary-based, word-at-a-time correction: it cannot use sentence context
@@ -67,7 +67,7 @@ public final class SuggestionRanker {
 	}
 
 	/**
-	 * @param english enables English-only contraction suggestions ("dont" → "don't"). Every
+	 * @param english enables English-only contraction suggestions ("dont" -> "don't"). Every
 	 *                language with a frequency list is ranked by it; the others rank by typo
 	 *                distance and Hunspell's order.
 	 */
@@ -144,7 +144,7 @@ public final class SuggestionRanker {
 	private record Scored(String text, double score) {
 	}
 
-	/** Letter case of the typed word, re-applied to suggestions ("Teh" → "The"). */
+	/** Letter case of the typed word, re-applied to suggestions ("Teh" -> "The"). */
 	enum Casing {
 		LOWER, CAPITALIZED, OTHER;
 

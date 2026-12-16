@@ -6,7 +6,8 @@
 	"client": [
 		"OverlayTimingMixin",
 		"InputTimingMixin",
-		"ScreenshotSkinMixin"
+		"ScreenshotSkinMixin",
+		"HiddenWindowMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

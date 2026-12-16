@@ -96,6 +96,8 @@ public final class ChatSpellcheckOverlay {
 
 	/** Current-frame state, rebuilt in {@link #extract}. */
 	private List<Placed> placed = List.of();
+	/** Key whose auto-repeats are ignored (see keyPressed), or -1. */
+	private int swallowRepeatsOf = -1;
 	private List<Row> rows = List.of();
 	private Rect popoverRect;
 	private Rect keepZone;
@@ -917,6 +919,12 @@ public final class ChatSpellcheckOverlay {
 
 	/** @return true if the event was handled and must not reach the chat screen. */
 	public boolean keyPressed(KeyEvent event) {
+		// Holding Enter on a suggestion must not go on to send the message: once a key has
+		// picked a fix, its auto-repeats are swallowed until it is pressed again.
+		if (event.repeat() && event.input() == swallowRepeatsOf) {
+			return true;
+		}
+		swallowRepeatsOf = -1;
 		if (lastAutocorrect != null && event.input() == InputConstants.KEY_BACKSPACE
 			&& !event.hasControlDown() && !event.hasAltDown() && undoAutocorrect()) {
 			return true;
@@ -940,6 +948,7 @@ public final class ChatSpellcheckOverlay {
 				return true;
 			}
 			if (event.isConfirmation()) {
+				swallowRepeatsOf = event.input();
 				if (suggestionsLoading() && !keyboardMoved) {
 					return true; // a quick Ctrl+. Enter must not "Ignore" the word before suggestions arrive
 				}
